@@ -21,6 +21,9 @@ dev = [
 [project.scripts]
 self-involve-agent = "self_involve_agent.cli:main"
 
+[tool.setuptools.package-data]
+self_involve_agent = ["templates/*.html", "templates/*.md"]
+
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]

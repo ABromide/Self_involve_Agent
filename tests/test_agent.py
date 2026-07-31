@@ -8,8 +8,10 @@ def test_build_agent() -> None:
             base_url="https://example.test/v1",
             api_key="secret",
             model="test-model",
-        )
+        ),
+        instructions="测试系统提示词",
     )
 
     assert agent.name == "Self Involve Agent"
+    assert agent.instructions == "测试系统提示词"
     assert [tool.name for tool in agent.tools] == ["current_time"]

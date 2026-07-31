@@ -19,6 +19,11 @@ OpenAI 兼容的 Chat Completions 接口连接自定义模型服务。
 │   ├── agent.py          # 创建模型客户端和 Agent
 │   ├── cli.py            # 命令行入口与对话循环
 │   ├── config.py         # 环境变量配置
+│   ├── session_recorder.py # Session 日志与 HTML 生成
+│   ├── template_manager.py # 统一模板加载
+│   ├── templates/
+│   │   ├── system_prompt.md # 系统提示词
+│   │   └── session.html     # Session 展示模板
 │   └── tools.py          # Agent 工具
 └── tests/
 ```
@@ -52,6 +57,21 @@ OpenAI 兼容的 Chat Completions 接口连接自定义模型服务。
    ```
 
 输入 `exit` 或 `quit` 结束对话。
+
+## Session 记录
+
+每次启动都会创建独立目录：
+
+```text
+data/sessions/<session_id>/
+├── runtime.jsonl       # 运行开始、轮次、耗时、结果类型和错误类型
+├── conversation.jsonl  # 用户和助手的对话内容
+└── index.html          # 使用统一模板生成的 Session 页面
+```
+
+CLI 启动时会输出当前 `session_id` 和 HTML 路径。`data/` 只保存本地运行数据，
+已加入 `.gitignore`。运行开始事件会记录系统提示词的 SHA-256 指纹，用于追溯
+Session 实际使用的提示词版本，但不会复制完整提示词。
 
 ## 测试
 
