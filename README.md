@@ -1,0 +1,58 @@
+# Self Involve Agent
+
+一个清晰、精简的 Python Agent 项目骨架。项目基于 OpenAI Agents SDK，并通过
+OpenAI 兼容的 Chat Completions 接口连接自定义模型服务。
+
+## 项目结构
+
+```text
+.
+├── scripts/
+│   ├── setup.sh          # 创建虚拟环境并安装依赖
+│   ├── run.sh            # 启动交互式 Agent
+│   └── test.sh           # 运行测试
+├── src/self_involve_agent/
+│   ├── agent.py          # 创建模型客户端和 Agent
+│   ├── cli.py            # 命令行入口与对话循环
+│   ├── config.py         # 环境变量配置
+│   └── tools.py          # Agent 工具
+└── tests/
+```
+
+## 快速开始
+
+1. 安装依赖：
+
+   ```bash
+   ./scripts/setup.sh
+   ```
+
+2. 创建本地配置：
+
+   ```bash
+   cp .env.example .env
+   ```
+
+3. 在 `.env` 中填写模型服务配置：
+
+   ```dotenv
+   LLM_BASE_URL=https://your-provider.example/v1
+   LLM_API_KEY=your-api-key
+   LLM_MODEL=your-model-name
+   ```
+
+4. 启动 Agent：
+
+   ```bash
+   ./scripts/run.sh
+   ```
+
+输入 `exit` 或 `quit` 结束对话。
+
+## 测试
+
+```bash
+./scripts/test.sh
+```
+
+密钥只应保存在本地 `.env` 中；该文件已加入 `.gitignore`。
